@@ -15,7 +15,8 @@ page.on('pageerror',e=>bad.push(`${cur}: JS error ${e.message}`));
 page.on('response',r=>{if(r.status()>=400)bad.push(`${cur}: ${r.status()} ${r.url()}`)});
 for(const p of pages){cur=p;await page.goto(`${base}/${p}`,{waitUntil:'load'});
  for(const w of [1440,1280,1024,900,768,390]){await page.setViewportSize({width:w,height:900});renders++;
-  const over=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);if(over>0)bad.push(`${p}: ${over}px horizontal overflow at ${w}`);}
+  const over=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);if(over>0)bad.push(`${p}: ${over}px horizontal overflow at ${w}`);
+  if(w>768){const off=await page.evaluate(()=>{const r=[...document.querySelectorAll('.calculator .fields label')].map(l=>[l.getBoundingClientRect(),l.querySelector('input:not([type=checkbox]):not([type=file]),select')?.getBoundingClientRect()]).filter(x=>x[1]?.width);let m=0;for(const a of r)for(const b of r)if(a[0].top<b[0].bottom&&b[0].top<a[0].bottom)m=Math.max(m,Math.abs(a[1].top-b[1].top));return m});if(off>1)bad.push(`${p}: inputs in one row misaligned by ${off.toFixed(0)}px at ${w}`);}}
  const btn=page.locator('.calculator button[onclick^="run"],.calculator button[data-postpress]').first();
  if(await btn.count()){const res=page.locator('#result');await btn.click();const a=(await res.innerText()).replace(/\s+/g,' ');
   if(await res.locator('.error').count()||!/\d/.test(a)||/NaN|Infinity|undefined/.test(a))bad.push(`${p}: bad default result "${a.slice(0,90)}"`);

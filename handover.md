@@ -98,7 +98,7 @@ for t in qa navigation-qa encoding-qa content-depth-qa expansion-results-qa veri
 
 6. 브라우저 전체 검사 후 추가 수정: Printed Scale Verification이 정확히 -0.5%를 "outside ±0.5%"로 판정하던 부동소수점 오류, Print Job Cost 기본값 0(결과 0.00)과 Book Cover 기본 책등을 페이지 예제 값으로 교체, 옛 기대값을 쓰던 브라우저 검사 3개 갱신.
 
-7. 남은 정리: 공통 CSS 7개를 `base.css`로 병합(109페이지×4폭 전후 화면 비교, 차이 없음), 옛 생성 스크립트 23개 삭제, 수치가 든 기록(docs·research·GSC 보고서)을 저장소에서 제거, Data Merge 브라우저 검사 수정.
+7. 남은 정리: 공통 CSS 7개를 `base.css`로 병합(109페이지×4폭 전후 화면 비교, 차이 없음), 옛 생성 스크립트 23개 삭제, 수치가 든 기록(docs·research·GSC 보고서)을 저장소에서 제거, Data Merge 브라우저 검사 수정. 라벨이 두 줄일 때 입력칸이 어긋나던 것(Coil Binding) 수정, `site-browser-qa.mjs`에 같은 줄 입력칸 정렬 검사 추가.
 
 ## 7. 남은 일 / 다음 작업
 

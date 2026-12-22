@@ -197,3 +197,6 @@ body > .footer + div[style*="min-width:1280px"] img { max-width: 100%; }
 .content-section ul,.content-section ol{padding-left:1.3em}
 .content-section li{margin:.35em 0}
 @media(max-width:768px){.content-section table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:.9rem}.content-section th,.content-section td{padding:7px 8px}}
+
+/* 2026-12-22: keep inputs level when one label in the row wraps to two lines */
+@media(min-width:769px){.calculator .fields:not(:has(small))>label{align-self:end}}
