@@ -1,0 +1,8 @@
+# GitHub Pages (Jekyll) build settings.
+# Internal project files live in the repository but must not be published.
+exclude:
+  - README.md
+  - handover.md
+  - research
+  - "tools/*.mjs"
+  - "tools/*.md"
