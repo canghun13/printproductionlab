@@ -43,3 +43,9 @@ RFID and NFC smart-label production workflow:
 - https://printproductionlab.com/tools/kiss-cut-sticker-clearance-checker.html — Check mixed sticker positions against a required gap and measured local movement, with a per-pair clearance report and sheet-edge flags.
 - https://printproductionlab.com/tools/vinyl-cutter-test-coupon-generator.html — Generate an actual-dimension SVG of repeatable square, circle and triangle test cuts at several sizes, without changing cutter settings.
 - https://printproductionlab.com/guides/print-cut-production-qa.html — measurement and proof release workflow.
+
+Scale, print-time and unit tools:
+- https://printproductionlab.com/tools/drawing-paper-size-scale.html
+- https://printproductionlab.com/tools/wide-format-print-time.html
+- https://printproductionlab.com/tools/page-print-time.html
+- https://printproductionlab.com/tools/web-tension-unit-converter.html

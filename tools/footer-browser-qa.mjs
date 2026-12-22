@@ -115,12 +115,13 @@ try{
       console.log(JSON.stringify({progress:'renders',width,completed:renders.length}));
     }
     const paperMass=[];
-    if(!boundaryOnly)for(const [slug,mass,count,defaultMass] of [['m-weight','42.00 kg','1,000','42.00 kg'],['ream-weight','21.00 kg','500','21.00 kg']])for(const width of widths){
+    if(!boundaryOnly)for(const [slug,mass,count,defaultMass,inputDefaults] of [['m-weight','42.00 kg','1,000','135.58 lb',['23','35','80']],['ream-weight','21.00 kg','500','5.00 lb',['8.5','11','20']]])for(const width of widths){
       const route=`/tools/${slug}.html`;
       await measure(route,width);
       const result=page.locator('.result'),initial=await result.innerHTML();
       const run=()=>page.locator('.calculator button:not([data-reset]):not([data-copy])').first().click();
       assert.equal(await page.locator('[data-copy]').count(),0);
+      await page.locator('#unit').selectOption('mm');await page.locator('#wt').selectOption('gsm');
       for(const [id,value] of [['a','700'],['b','500'],['c','120']])await page.locator('#'+id).fill(value);
       await run();
       assert.equal(await result.locator('strong').innerText(),mass);
@@ -138,7 +139,7 @@ try{
       assert.equal(await page.locator('[data-copy]').count(),0);
       await page.locator('[data-reset]').click();
       assert.equal(await result.innerHTML(),initial);
-      assert.deepEqual(await page.locator('.calculator input').evaluateAll(es=>es.map(e=>e.value)),['700','500','120']);
+      assert.deepEqual(await page.locator('.calculator input').evaluateAll(es=>es.map(e=>e.value)),inputDefaults);
       await run();assert.equal(await result.locator('strong').innerText(),defaultMass);
       paperMass.push({route,width,mass,count,defaultMass,clipboard:'PASS',error:'PASS',resetRerun:'PASS'});
     }
@@ -174,7 +175,7 @@ try{
     const menu=page.locator('header button');await menu.click();assert.equal(await menu.getAttribute('aria-expanded'),'true');await menu.click();assert.equal(await menu.getAttribute('aria-expanded'),'false');
     await page.locator('#a').fill('0');await page.locator("button[onclick=\"run('creep')\"]").click();assert.equal(await page.locator('.result .error').count(),1);assert.equal(await page.locator('[data-copy]').count(),0);
     await page.locator('[data-reset]').click();await page.locator("button[onclick=\"run('creep')\"]").click();assert.equal(await page.locator('.result strong').innerText(),'1.50 mm');
-    assert.equal(functions.length,boundaryOnly?0:66);assert.deepEqual(errors,[]);
+    assert.equal(functions.length,boundaryOnly?0:70);assert.deepEqual(errors,[]);
   }
   const report={mode:live?'live':'local',reproduce,resetOracle,baseline,renders,functions,errors,unchanged,visuals,output};
   await fs.writeFile(path.join(output,'report.json'),JSON.stringify(report,null,2));

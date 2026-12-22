@@ -35,13 +35,47 @@
     result().innerHTML = '<strong>' + fmt(real, 3) + ' ' + units[outputUnit].label + ' real length</strong><p>' + fmt(drawing, 3) + ' ' + units[drawingUnit].label + ' on a 1:' + fmt(denominator, 3) + ' drawing represents ' + fmt(real, 3) + ' ' + units[outputUnit].label + '. Real length = measured drawing length × scale denominator.</p>';
   };
 
+  /* Accepts 100, 1:100, 1/4"=1'-0", 1/4" and 1"=20'. Returns the 1:n denominator, or null. */
+  const parseScale = raw => {
+    const s = String(raw ?? '').trim().replace(/[\u2018\u2019\u2032]/g, "'").replace(/[\u201c\u201d\u2033]|''/g, '"').replace(/,/g, '');
+    const inches = t => { const m = t.trim().match(/^(?:(\d+(?:\.\d+)?)(?:[\s-]+(\d+)\/(\d+))?|(\d+)\/(\d+))$/); return m ? (m[4] ? m[4] / m[5] : Number(m[1]) + (m[2] ? m[2] / m[3] : 0)) : NaN; };
+    let n = NaN, m;
+    if (/^\d*\.?\d+$/.test(s)) n = Number(s);
+    else if ((m = s.match(/^(\d*\.?\d+)\s*:\s*(\d*\.?\d+)$/))) n = m[2] / m[1];
+    else if ((m = s.match(/^([^"=]+)"\s*(?:=\s*(\d*\.?\d+)\s*'(?:\s*-?\s*0?\s*"?)?)?$/))) n = Number(m[2] || 1) * 12 / inches(m[1]);
+    return Number.isFinite(n) && n > 0 ? n : null;
+  };
+  const archScales = { 192: '1/16', 128: '3/32', 96: '1/8', 64: '3/16', 48: '1/4', 32: '3/8', 24: '1/2', 16: '3/4', 12: '1', 8: '1 1/2', 4: '3' };
+  const scaleName = n => { const arch = archScales[Number(n.toFixed(6))]; return '1:' + fmt(n, 2) + (arch ? ' (' + arch + '" = 1\'-0")' : ''); };
+  const scaleHelp = 'Enter each scale as 100, 1:100, 1/4"=1\'-0" or 1"=20\'.';
+
   const printScaling = () => {
-    const source = number('source-scale');
-    const target = number('target-scale');
-    if (!positive([source, target])) return error('Enter source and target scale denominators greater than zero.');
+    const source = parseScale(document.getElementById('source-scale').value);
+    const target = parseScale(document.getElementById('target-scale').value);
+    if (!source || !target) return error(scaleHelp);
     const percent = source / target * 100;
     const direction = percent > 100 ? 'enlarge' : percent < 100 ? 'reduce' : 'print at original size';
-    result().innerHTML = '<strong>' + fmt(percent, 2) + '% print scale</strong><p>To change 1:' + fmt(source, 2) + ' artwork to 1:' + fmt(target, 2) + ', ' + direction + ' to ' + fmt(percent, 2) + '%. A 100 mm scale bar on the source should measure ' + fmt(percent, 2) + ' mm on the new print.</p>';
+    result().innerHTML = '<strong>' + fmt(percent, 2) + '% print scale</strong><p>To change ' + scaleName(source) + ' artwork to ' + scaleName(target) + ', ' + direction + (percent === 100 ? '' : ' to ' + fmt(percent, 2) + '%') + '. A 100 mm scale bar on the source should measure ' + fmt(percent, 2) + ' mm on the new print. Going back the other way is ' + fmt(10000 / percent, 2) + '%.</p>';
+  };
+
+  const standardScales = [1, 2, 5, 10, 20, 25, 50, 75, 100, 125, 150, 200, 250, 300, 400, 500, 750, 1000, 1250, 1500, 2000, 2500, 5000, 10000];
+  const archList = Object.keys(archScales).map(Number).sort((a, b) => a - b);
+  const paperSizeScaling = () => {
+    const all = [...paper.iso, ['A5', 148, 210], ...paper.ansi, ...paper.arch];
+    const find = id => all.find(p => p[0] === document.getElementById(id).value);
+    const from = find('from-paper'), to = find('to-paper');
+    const scale = parseScale(document.getElementById('sheet-scale').value);
+    if (!from || !to || !scale) return error('Choose both sheet sizes. ' + scaleHelp);
+    const iso = p => /^A\d$/.test(p[0]);
+    /* ISO sheets halve exactly, so use the ideal ratio instead of whole-millimetre roundings. */
+    const ratio = iso(from) && iso(to) ? 2 ** ((from[0][1] - to[0][1]) / 2) : Math.min(to[1] / from[1], to[2] / from[2]);
+    const percent = ratio * 100, newScale = scale / ratio;
+    const list = archScales[Number(scale.toFixed(6))] ? archList : standardScales;
+    const clean = list.find(n => n >= newScale * (1 - 1e-6));
+    const exact = clean && Math.abs(clean / newScale - 1) < 1e-4;
+    result().innerHTML = '<strong>' + fmt(percent, 1) + '% · becomes ' + scaleName(exact ? clean : newScale) + '</strong><p>Printing a full ' + from[0] + ' sheet on ' + to[0] + ' changes ' + scaleName(scale) + ' to ' + scaleName(exact ? clean : newScale) + '.' +
+      (exact || !clean ? '' : ' That is not a standard scale. To land on ' + scaleName(clean) + ', print at ' + fmt(scale / clean * 100, 2) + '% instead; it still fits.') +
+      ' A 100 mm line will measure ' + fmt(percent, 1) + ' mm. Change the scale note in the title block.</p>';
   };
 
   const sheetFit = () => {
@@ -105,6 +139,6 @@
     result().innerHTML = '<strong>' + best.pages + ' tiles (' + best.columns + ' × ' + best.rows + ')</strong><p>Best arrangement uses the sheet ' + best.orientation + '. Normal: ' + normal.columns + ' × ' + normal.rows + ' = ' + normal.pages + ' pages; rotated: ' + rotated.columns + ' × ' + rotated.rows + ' = ' + rotated.pages + ' pages. Planned coverage is ' + fmt(best.coverageW, 1) + ' × ' + fmt(best.coverageH, 1) + ' mm including shared overlaps.</p>';
   };
 
-  const actions = { scaleConverter, printScaling, sheetFit, verifyScale, tiling };
+  const actions = { scaleConverter, printScaling, paperSizeScaling, sheetFit, verifyScale, tiling };
   window.runReprographics = name => actions[name]?.();
 })();

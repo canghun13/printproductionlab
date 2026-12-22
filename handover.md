@@ -16,21 +16,22 @@ Documentation language: Korean · Site language: English
 - GA4: `G-QMCP8M0CW6` — 모든 공개 페이지에 포함.
 - main에 push하면 "pages build and deployment" 워크플로가 1~2분 안에 배포.
 
-## 2. 구성 (2026-12-22 기준, 공개 HTML 109개)
+## 2. 구성 (2026-12-22 기준, 공개 HTML 113개)
 
 | 구분 | 수 | 위치 |
 |---|---|---|
-| 계산 도구 | 66 | `tools/*.html` |
+| 계산 도구 | 70 | `tools/*.html` |
 | 하위 허브 | 6 | Post-Press, Reprographics, Web Tension, Smart Label, Data Merge, Print & Cut (`tools/`) |
 | 가이드 | 20 | `guides/` |
 | 레퍼런스 | 9 | `reference/` |
 | 허브 | 3 | `tools/`, `guides/`, `reference/` 의 `index.html` |
 | 기타 | 5 | home, about, contact, privacy, 404 |
 
-- sitemap.xml: 108 URL(404 제외), 2026-12-22부터 `lastmod` 포함. 모든 페이지 self-canonical, `index,follow`(404만 noindex).
+- sitemap.xml: 112 URL(404 제외), 2026-12-22부터 `lastmod` 포함. 모든 페이지 self-canonical, `index,follow`(404만 noindex).
 - 계산 로직: `assets/js/calculators/`
   - `calculators.js` — `run()` 계열 12개(Imposition·Paper Weight·GSM·Spine·Cover·Creep·Page Order·DPI·Wide·Cost·Items·Yield)
   - `expansion.js` — `run2()` 계열 24개(단일 공식 도구). 2026-12-22 재작성, 도구별 단위·검증 포함.
+  - `workflow-tools.js` — `runTool()` 9개(Paper Weight·Ream·M-Weight·Roll Length·Coil·Book Weight·Wide-Format Print Time·Page Print Time·Web Tension Unit). 미국식 lb 평량·인치 지원. `expansion.js`의 옛 같은 기능과 `run('paper')`은 페이지에서 쓰지 않고 QA용으로만 남아 있음.
   - `imposition.js`, `runtime-rate.js` — 해당 페이지 전용 확장
   - `postpress.js`, `reprographics.js`, `web-handling.js`, `smart-label.js`, `data-merge-*.js`, `print-cut-*.js` — 클러스터 전용
 - 공통 JS `assets/js/main.js`: 모바일 메뉴, Reset 버튼 자동 생성, Copy result.
@@ -62,13 +63,13 @@ Documentation language: Korean · Site language: English
 for t in qa navigation-qa encoding-qa content-depth-qa expansion-results-qa verify-calculations verify-expanded \
   legacy-scaffold-qa reset-contract-qa copy-result-qa layout-qa booklet-creep-qa booklet-page-order-qa \
   book-spine-width-qa imposition-qa paper-mass-qa reference-discovery-qa data-merge-qa print-cut-qa \
-  roll-diameter-qa print-run-time-qa runtime-rate-qa smart-label-qa web-handling-qa reprographics-qa; do
+  roll-diameter-qa print-run-time-qa runtime-rate-qa smart-label-qa web-handling-qa reprographics-qa workflow-tools-qa; do
   node tools/$t.mjs > /dev/null 2>&1 && echo "PASS $t" || echo "FAIL $t"; done
 ```
 
 - 브라우저 검사는 설치된 Chrome으로 실행한다. `PPL_QA_MODULES`는 `playwright-core`가 든 node_modules 폴더, `PPL_QA_BROWSER`는 Chrome 경로, `PPL_QA_FONT`는 아무 ttf 파일.
-  - `site-browser-qa.mjs`(신규, 약 1분): 109페이지×6폭 가로넘침·JS 오류 + 공식 계산기 58개 실행. `--verbose`로 실제 결과를 출력해 눈으로도 확인할 것.
-  - `footer-browser-qa.mjs`(약 5분): 66개 도구 전부 계산·복사·Reset·재계산.
+  - `site-browser-qa.mjs`(신규, 약 1분): 113페이지×6폭 가로넘침·JS 오류 + 공식 계산기 62개 실행. `--verbose`로 실제 결과를 출력해 눈으로도 확인할 것.
+  - `footer-browser-qa.mjs`(약 5분): 70개 도구 전부 계산·복사·Reset·재계산. 직전 커밋과 레이아웃을 비교하므로 공통 입력칸 모양을 바꿨으면 로컬 커밋 후 실행.
   - 자동화 크롬은 390px 창에서 폴더 업로드가 멈춘다(빈 페이지에서도 동일). `data-merge-browser-qa.mjs`는 그 단계만 1280px에서 실행한다.
 - 예전 QA 중 "특정 과거 커밋 이후 다른 파일이 바뀌지 않았다"를 현재 파일로 비교하던 검사는, 이후 어떤 변경도 막기 때문에 과거 배포 커밋끼리 비교하도록 바꾸거나 asset `?v=` 값을 무시하도록 정리했다.
 
@@ -100,11 +101,26 @@ for t in qa navigation-qa encoding-qa content-depth-qa expansion-results-qa veri
 
 7. 남은 정리: 공통 CSS 7개를 `base.css`로 병합(109페이지×4폭 전후 화면 비교, 차이 없음), 옛 생성 스크립트 23개 삭제, 수치가 든 기록(docs·research·GSC 보고서)을 저장소에서 제거, Data Merge 브라우저 검사 수정. 라벨이 두 줄일 때 입력칸이 어긋나던 것(Coil Binding) 수정, `site-browser-qa.mjs`에 같은 줄 입력칸 정렬 검사 추가.
 
+## 6-1. 2026-12-22 주간 작업 (수치는 채팅 보고에만 있음)
+
+**판단**: Google 제외 페이지는 전부 본문 교체(12/22) 이전에 크롤링된 상태라 본문을 또 고치지 않고 재크롤링을 기다린다. Bing 검색어가 실제 수요를 가장 잘 보여주므로 신규·보강은 Bing 긴 검색어 묶음에서 골랐다. 우선순위는 구매·업무 의도가 있는 검색어(도면 축척, 용지 무게, 롤, 와이드포맷, 장력) > 단순 산수 질문.
+
+- **신규 4개**(기존 파일과 역할이 겹치지 않음을 확인)
+  - `drawing-paper-size-scale` — 용지 크기를 바꿀 때 도면 축척(A1→A3, 24×36→11×17). 기존 Plan Print Scaling은 축척→축척.
+  - `wide-format-print-time` — m²/h·sq ft/h·선속도 기준 배너/라벨 출력 시간. 기존 Print Run Time은 시트 인쇄 매/시.
+  - `page-print-time` — ppm·장당 초 기준 문서 출력 시간. Print Run Time에 몰리는 "N장을 분당 M장" 질문을 분리.
+  - `web-tension-unit-converter` — PLI·N/m·kgf/cm + 폭을 넣어 총장력 환산. 일반 단위 변환기에는 폭 입력이 없음.
+- **재작성**: M-Weight·Ream·Paper Weight(lb 평량·인치 추가), Roll Length(외경·지관·두께로 계산), Coil Binding(코일 규격과 표 제공), Book Weight(판형·표지·부수), Plan Print Scaling(1/4"=1'-0" 형식 입력, 미터·미국 축척 배율표).
+- **보강**: Print Run Time, Booklet Creep, Gripper, Roll Diameter, Remaining Roll, Web Tension Force, 관련 가이드 2개.
+- 경쟁 회피: 큰 일반 계산기 사이트가 이기는 검색어(roll length, unit converter 단독)는 신규로 만들지 않고, 인쇄 업무 조건이 붙은 긴 검색어만 노린다.
+- 공통 CSS: 선택상자와 입력칸 높이 통일, 태블릿에서 넓은 표는 표 안에서 스크롤.
+
 ## 7. 남은 일 / 다음 작업
 
-- **주간 작업(GSC)**: 11월 중순 노출 급감 원인 확인, 대표 URL 검사, sitemap 재제출, 본문 교체 후 "발견됨 – 현재 색인 생성되지 않음" 변화 확인.
-- 이번에 손대지 않은 bespoke 클러스터(Reprographics, Web Tension, Smart Label, Data Merge, Print & Cut, Imposition, Spine, Runtime)는 반복률이 낮아 유지. 계산 정확성은 기존 QA 통과 상태.
-- 기능 중복 도구(Items per Sheet / N-Up / Imposition, Paper Weight / Ream / M-Weight 등)는 URL 유지하고 서로 연결만 정리함. 합칠 경우 GitHub Pages는 서버 리디렉트가 없어 meta refresh가 필요하므로 GSC 데이터를 본 뒤 결정.
+- 다음 주간: "크롤링됨 – 현재 색인이 생성되지 않음" 목록에서 **마지막 크롤링이 2026-12-22 이후인 페이지**가 있는지 먼저 본다. 새 본문을 보고도 제외된 페이지만 추가 보강 대상.
+- 신규 4개와 재작성 7개의 Bing 검색어 변화 확인. `print run time` 검색어가 `page-print-time`으로 옮겨가는지 확인(둘이 같은 검색어로 경쟁하면 Print Run Time에서 문서 출력 예제를 뺀다).
+- 다음 후보: 불량률·여유분(spoilage) 표, SGTIN 인코딩 예제. 데이터가 계속 나오면 기존 페이지 보강으로 처리.
+- 기능이 비슷한 도구(Items per Sheet / N-Up / Imposition)는 URL을 유지한다. 합치려면 meta refresh가 필요하므로 Google 데이터가 쌓인 뒤 결정.
 
 ## 8. 결정 사항 (2026-12-22, 관리 주체: Claude)
 

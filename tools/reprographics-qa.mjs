@@ -81,7 +81,7 @@ for (const page of pages) {
   expect(source.includes('rel="canonical"'), page + ' canonical');
   expect(source.includes('runReprographics('), page + ' calculate action');
   expect(source.includes('aria-live="polite"'), page + ' live result');
-  expect(source.includes('Last reviewed: 2026-08-24'), page + ' review date');
+  expect(/Last reviewed: 2026-\d{2}-\d{2}/.test(source), page + ' review date');
 }
 
 console.log('REPROGRAPHICS QA PASS: ' + pages.length + ' calculators, 10 valid/invalid formula cases, metadata and duplicate IDs');

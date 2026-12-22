@@ -18,7 +18,7 @@
   <url><loc>https://printproductionlab.com/guides/print-imposition.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://printproductionlab.com/guides/print-job-cost.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://printproductionlab.com/guides/print-run-time.html</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://printproductionlab.com/guides/printing-plans-to-scale.html</loc><lastmod>2026-08-24</lastmod></url>
+  <url><loc>https://printproductionlab.com/guides/printing-plans-to-scale.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://printproductionlab.com/guides/signatures.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://printproductionlab.com/guides/wide-format-material.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://printproductionlab.com/reference/</loc><lastmod>2026-10-23</lastmod></url>
@@ -58,7 +58,7 @@
   <url><loc>https://printproductionlab.com/tools/paper-thickness.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://printproductionlab.com/tools/paper-weight-calculator.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://printproductionlab.com/tools/pixels-required.html</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://printproductionlab.com/tools/plan-print-scaling-calculator.html</loc><lastmod>2026-08-24</lastmod></url>
+  <url><loc>https://printproductionlab.com/tools/plan-print-scaling-calculator.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://printproductionlab.com/tools/plan-tiling-calculator.html</loc><lastmod>2026-08-24</lastmod></url>
   <url><loc>https://printproductionlab.com/tools/plot-sheet-fit-planner.html</loc><lastmod>2026-08-24</lastmod></url>
   <url><loc>https://printproductionlab.com/tools/post-press-finishing.html</loc><lastmod>2026-12-22</lastmod></url>
@@ -71,7 +71,7 @@
   <url><loc>https://printproductionlab.com/tools/profit-margin.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://printproductionlab.com/tools/ream-weight.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://printproductionlab.com/tools/remaining-roll.html</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://printproductionlab.com/tools/reprographics-planning.html</loc><lastmod>2026-08-24</lastmod></url>
+  <url><loc>https://printproductionlab.com/tools/reprographics-planning.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://printproductionlab.com/tools/roll-diameter.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://printproductionlab.com/tools/roll-fold-panel-calculator.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://printproductionlab.com/tools/roll-length.html</loc><lastmod>2026-12-22</lastmod></url>
@@ -82,8 +82,8 @@
   <url><loc>https://printproductionlab.com/tools/signature-count.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://printproductionlab.com/tools/spoilage-allowance.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://printproductionlab.com/tools/wide-format-resolution-calculator.html</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://printproductionlab.com/tools/web-tension-winding.html</loc><lastmod>2026-08-27</lastmod></url>
-  <url><loc>https://printproductionlab.com/tools/web-tension-force-calculator.html</loc><lastmod>2026-08-27</lastmod></url>
+  <url><loc>https://printproductionlab.com/tools/web-tension-winding.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://printproductionlab.com/tools/web-tension-force-calculator.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://printproductionlab.com/tools/winding-torque-calculator.html</loc><lastmod>2026-08-27</lastmod></url>
   <url><loc>https://printproductionlab.com/tools/taper-tension-planner.html</loc><lastmod>2026-08-27</lastmod></url>
   <url><loc>https://printproductionlab.com/tools/dancer-pressure-calculator.html</loc><lastmod>2026-08-27</lastmod></url>
@@ -108,4 +108,8 @@
   <url><loc>https://printproductionlab.com/tools/vinyl-cutter-test-coupon-generator.html</loc><lastmod>2026-11-06</lastmod></url>
   <url><loc>https://printproductionlab.com/tools/print-cut-production.html</loc><lastmod>2026-11-06</lastmod></url>
   <url><loc>https://printproductionlab.com/guides/print-cut-production-qa.html</loc><lastmod>2026-11-06</lastmod></url>
+  <url><loc>https://printproductionlab.com/tools/drawing-paper-size-scale.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://printproductionlab.com/tools/wide-format-print-time.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://printproductionlab.com/tools/page-print-time.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://printproductionlab.com/tools/web-tension-unit-converter.html</loc><lastmod>2026-12-22</lastmod></url>
 </urlset>

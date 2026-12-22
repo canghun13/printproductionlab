@@ -26,7 +26,7 @@ const read=p=>fs.readFileSync(p,'utf8').replace(/\r/g,'');
 assert.equal(execFileSync('git',['show','75874ef:assets/js/calculators/expansion.js'],{encoding:'utf8'}).replace(/\r/g,''),old('assets/js/calculators/expansion.js'));
 for(const p of ['assets/js/main.js','robots.txt'])assert.equal(read(p),old(p),p);
 const page=read('tools/print-run-time.html'),before=old('tools/print-run-time.html');
-const stripV=s=>s.replace(/\r/g,'').replace(/<link rel="stylesheet"[^>]*>/g,'').replace(/(layout-refinement\.css|calculators\/calculators\.js|calculators\/expansion\.js|calculators\/postpress\.js)(\?v=[\w-]+)?/g,'$1');
+const stripV=s=>s.replace(/\r/g,'').replace(/<title>.*?<\/title>|<meta (?:name="description"|property="og:(?:title|description)")[^>]*>/g,'').replace(/<link rel="stylesheet"[^>]*>/g,'').replace(/(layout-refinement\.css|calculators\/calculators\.js|calculators\/expansion\.js|calculators\/postpress\.js)(\?v=[\w-]+)?/g,'$1');
 assert.equal(stripV(page.split('</head>')[0].replace('runtime-rate-20261118a','runtime-20261030a')),stripV(before.split('</head>')[0]));
 assert.equal(page.split('</main>')[1].split('<script')[0],before.split('</main>')[1].split('<script')[0]);
 for(const id of ['a','b','c'])assert.equal(page.match(new RegExp(`<input id="${id}"[^>]*>`))[0],before.match(new RegExp(`<input id="${id}"[^>]*>`))[0]);
