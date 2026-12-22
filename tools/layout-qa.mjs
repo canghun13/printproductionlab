@@ -13,6 +13,7 @@ const errors = [];
 
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, 'utf8');
+  if (!html.includes('assets/css/base.css')) errors.push(`${path.relative(root, file)}: missing base stylesheet`);
   if (!html.includes('assets/css/layout-refinement.css')) errors.push(`${path.relative(root, file)}: missing layout refinement stylesheet`);
 }
 

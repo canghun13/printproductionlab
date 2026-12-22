@@ -4,7 +4,7 @@ Source for https://printproductionlab.com — calculators, guides and reference 
 
 - Static HTML, CSS and vanilla JavaScript. No framework, build step or database.
 - Hosted on GitHub Pages from `main`; every push deploys in one to two minutes.
-- Internal files (`handover.md`, `docs/`, `research/`, `tools/*.mjs`, `tools/*.md`) are excluded from the site by `_config.yml`.
+- Internal files (`handover.md`, `tools/*.mjs`) are excluded from the site by `_config.yml`.
 
 ## Layout
 
@@ -14,7 +14,7 @@ Source for https://printproductionlab.com — calculators, guides and reference 
 | `guides/`, `reference/` | Articles |
 | `assets/js/main.js` | Shared menu, Reset and Copy behaviour |
 | `assets/js/calculators/` | Calculation code (`calculators.js` → `run()`, `expansion.js` → `run2()`, plus cluster modules) |
-| `assets/css/` | Stylesheets; new shared rules go at the end of `layout-refinement.css` |
+| `assets/css/` | `base.css` plus content and cluster stylesheets; new shared rules go at the end of `layout-refinement.css` |
 | `handover.md` | Current state, rules and next tasks (Korean). Read this first. |
 
 ## Checks

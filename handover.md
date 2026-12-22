@@ -4,7 +4,7 @@ Last updated: 2026-12-22 (Claude)
 Status: Production live at https://printproductionlab.com
 Documentation language: Korean · Site language: English
 
-이 파일은 **지금 상태와 규칙만** 짧게 유지한다. 2026-07-24 ~ 2026-11-24 Codex 작업 기록 전체는 `docs/handover-history.md`에 그대로 보관했다(수정하지 않음).
+이 파일은 **지금 상태와 규칙만** 짧게 유지한다. 2026-07-24 ~ 2026-11-24 Codex 작업 기록과 주간 리뷰는 분석 수치가 들어 있어 저장소에서 뺐다. 필요하면 `git show a1b07a5:docs/handover-history.md`, `git show a1b07a5:research/<파일명>`으로 읽는다.
 
 ---
 
@@ -34,12 +34,12 @@ Documentation language: Korean · Site language: English
   - `imposition.js`, `runtime-rate.js` — 해당 페이지 전용 확장
   - `postpress.js`, `reprographics.js`, `web-handling.js`, `smart-label.js`, `data-merge-*.js`, `print-cut-*.js` — 클러스터 전용
 - 공통 JS `assets/js/main.js`: 모바일 메뉴, Reset 버튼 자동 생성, Copy result.
-- CSS: 페이지마다 9~11개 스타일시트가 겹쳐 로드됨(hotfix 누적). 새 규칙은 `layout-refinement.css` 끝에 추가하고 전 페이지의 `?v=` 값을 함께 올린다.
+- CSS: 모든 페이지가 `base.css`(예전 7개 파일을 순서대로 합친 것) → 본문/클러스터 전용 CSS → `layout-refinement.css` 순으로 로드. 공통 규칙은 `layout-refinement.css` 끝에 추가하고 전 페이지의 `?v=` 값을 함께 올린다.
 
 ## 3. 공개하지 않는 파일
 
 `_config.yml`의 `exclude`로 아래는 사이트에 배포되지 않는다(2026-12-22 실사이트 404 확인).
-`README.md`, `handover.md`, `docs/`, `research/`, `tools/*.mjs`, `tools/*.md`
+`README.md`, `handover.md`, `tools/*.mjs` (향후를 위해 `docs/`, `research/`, `tools/*.md`도 제외 유지)
 → 새 내부 문서도 이 경로에 두거나 exclude에 추가할 것. **GSC·GA4 수치는 공개 경로에 두지 말 것.**
 
 ## 4. 작업 규칙 (Codex 시절 규칙 중 유지하는 것)
@@ -51,7 +51,8 @@ Documentation language: Korean · Site language: English
 - 도메인·canonical 호스트는 `printproductionlab.com`, GA4 ID 변경 금지.
 - 홈 하단 디렉터리 배지 6개(KittyLaunch 등)는 소유자 관리 항목이므로 건드리지 않는다.
 - 페이지를 늘리기 위한 얇은 페이지는 만들지 않는다. 같은 문장 템플릿을 여러 페이지에 복제하지 않는다(`content-depth-qa.mjs`가 5페이지 이상 반복 문장을 실패 처리).
-- `tools/build-content.mjs`, `rebuild-content.mjs` 등 옛 생성 스크립트는 **실행 금지**. 2026-12-22에 직접 작성한 본문을 템플릿으로 덮어쓴다.
+- 페이지는 HTML을 직접 고친다. 옛 생성 스크립트 23개는 2026-12-22에 삭제했다.
+- **이 저장소는 공개다.** GSC·GA4·Bing 수치를 어떤 파일에도 커밋하지 않는다. 주간 작업 기록에는 결정과 변경 내용만 남기고 수치는 채팅에서만 다룬다.
 
 ## 5. QA
 
@@ -68,7 +69,7 @@ for t in qa navigation-qa encoding-qa content-depth-qa expansion-results-qa veri
 - 브라우저 검사는 설치된 Chrome으로 실행한다. `PPL_QA_MODULES`는 `playwright-core`가 든 node_modules 폴더, `PPL_QA_BROWSER`는 Chrome 경로, `PPL_QA_FONT`는 아무 ttf 파일.
   - `site-browser-qa.mjs`(신규, 약 1분): 109페이지×6폭 가로넘침·JS 오류 + 공식 계산기 58개 실행. `--verbose`로 실제 결과를 출력해 눈으로도 확인할 것.
   - `footer-browser-qa.mjs`(약 5분): 66개 도구 전부 계산·복사·Reset·재계산.
-  - `data-merge-browser-qa.mjs`는 Claude 작업 환경에서 폴더 업로드 단계만 시간 초과로 멈춘다(11/24 코드도 동일). 폴더 선택은 별도 Chrome 실행에서, 나머지 단계는 그 단계를 뺀 실행에서 정상 확인.
+  - 자동화 크롬은 390px 창에서 폴더 업로드가 멈춘다(빈 페이지에서도 동일). `data-merge-browser-qa.mjs`는 그 단계만 1280px에서 실행한다.
 - 예전 QA 중 "특정 과거 커밋 이후 다른 파일이 바뀌지 않았다"를 현재 파일로 비교하던 검사는, 이후 어떤 변경도 막기 때문에 과거 배포 커밋끼리 비교하도록 바꾸거나 asset `?v=` 값을 무시하도록 정리했다.
 
 ## 6. 2026-12-22 작업 기록 (Claude 인수 첫날)
@@ -93,26 +94,25 @@ for t in qa navigation-qa encoding-qa content-depth-qa expansion-results-qa veri
    - 잘못된 예제 수정: Items per Sheet(30이 아니라 56), Paper Thickness의 압축/비압축 모순.
    - 결과: 반복 문장 30% 초과 페이지 61 → 0. `content-depth-qa.mjs`를 템플릿 제목·단어 수 검사에서 예제·검토일·반복 문장 검사로 교체.
 4. sitemap `lastmod` 추가(내용이 바뀐 페이지만 2026-12-22), 본문 표 스타일(모바일 가로 스크롤) 추가, 가이드·레퍼런스 메타 설명과 Article JSON-LD에 description·dateModified 추가.
-5. README 작성, 이 문서 재구성, 옛 기록은 `docs/handover-history.md`로 이동. 홈 카드의 자동 생성 이름(Dpi, Gsm, Bleed Safe Area) 표기 수정.
+5. README 작성, 이 문서 재구성, 옛 기록은 저장소에서 제외(1장 참고). 홈 카드의 자동 생성 이름(Dpi, Gsm, Bleed Safe Area) 표기 수정.
 
 6. 브라우저 전체 검사 후 추가 수정: Printed Scale Verification이 정확히 -0.5%를 "outside ±0.5%"로 판정하던 부동소수점 오류, Print Job Cost 기본값 0(결과 0.00)과 Book Cover 기본 책등을 페이지 예제 값으로 교체, 옛 기대값을 쓰던 브라우저 검사 3개 갱신.
 
+7. 남은 정리: 공통 CSS 7개를 `base.css`로 병합(109페이지×4폭 전후 화면 비교, 차이 없음), 옛 생성 스크립트 23개 삭제, 수치가 든 기록(docs·research·GSC 보고서)을 저장소에서 제거, Data Merge 브라우저 검사 수정.
+
 ## 7. 남은 일 / 다음 작업
 
-- **GSC 확인(가장 먼저)**: 11월 중순 노출 급감(642→4/주) 원인 미확정. Search Console에서 Pages 보고서, 대표 URL 5개 URL 검사, sitemap 재제출. 이번 본문 교체 후 "발견됨–색인 안 됨" 28개가 줄어드는지 2~4주 관찰.
+- **주간 작업(GSC)**: 11월 중순 노출 급감 원인 확인, 대표 URL 검사, sitemap 재제출, 본문 교체 후 "발견됨 – 현재 색인 생성되지 않음" 변화 확인.
 - 이번에 손대지 않은 bespoke 클러스터(Reprographics, Web Tension, Smart Label, Data Merge, Print & Cut, Imposition, Spine, Runtime)는 반복률이 낮아 유지. 계산 정확성은 기존 QA 통과 상태.
 - 기능 중복 도구(Items per Sheet / N-Up / Imposition, Paper Weight / Ream / M-Weight 등)는 URL 유지하고 서로 연결만 정리함. 합칠 경우 GitHub Pages는 서버 리디렉트가 없어 meta refresh가 필요하므로 GSC 데이터를 본 뒤 결정.
-- CSS 17개 파일 정리(겹쳐 로드되는 hotfix 통합)는 회귀 위험 대비 이득이 작아 보류. 화면 문제가 생기면 그때 범위를 정해 진행.
-- `data-merge-browser-qa.mjs` 폴더 업로드 단계의 시간 초과 원인 미확정(검사 스크립트 쪽 문제, 도구 기능은 정상).
-- 저장소가 공개라 handover·docs·research의 GSC/GA4 수치는 GitHub에서 읽을 수 있다.
 
 ## 8. 결정 사항 (2026-12-22, 관리 주체: Claude)
 
 Codex에 되묻지 않는다. 코드와 기록으로 알 수 없는 것은 Claude가 정하고 여기에 남긴다.
 
-1. 옛 생성 스크립트(`build-content.mjs`, `rebuild-content.mjs` 등)는 쓰지 않는다. 일부 QA가 파일을 읽으므로 삭제하지 않고 실행만 금지한다.
+1. 옛 생성 스크립트는 삭제했다(git 이력에는 있음).
 2. 계산기 기본값은 페이지 예제 값과 같게 둔다.
-3. handover, docs, research, QA 스크립트는 사이트에 배포하지 않는다.
+3. handover와 QA 스크립트는 사이트에 배포하지 않는다.
 4. 주간 리뷰의 판단 점수(94/100 등)는 기준표가 없으므로 폐기한다. 우선순위는 계산 오류 > 색인·기술 문제 > 노출 있는 페이지 개선 > 신규 페이지 순.
 5. 홈 하단 배지는 등록 사이트의 백링크 조건일 수 있으므로 그대로 둔다.
 6. ads.txt는 AdSense 게시자 ID가 생기면 추가한다. 그 전에는 만들지 않는다.

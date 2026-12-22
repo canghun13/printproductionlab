@@ -26,7 +26,7 @@ const diagram=render(plan(defaults));assert.match(diagram,/viewBox="0 0 700 500"
 const bounded=render(plan([1000,1000,0,1,1,0,0]));assert.match(bounded,/1,000,000 items/);assert.match(bounded,/Individual pieces are not drawn/);assert.ok(!bounded.includes('class="imposition-trim"'));assert.ok(bounded.length<10000);
 const file='tools/print-imposition-calculator.html',current=normalize(read(file)),previous=normalize(old(file));
 const section=(s,re)=>{const m=s.match(re);assert.ok(m);return m[0];};
-assert.equal(section(current,/<head>[\s\S]*?<\/head>/).replace('<link rel="stylesheet" href="../assets/css/imposition-layout.css?v=imposition-20261104a">',''),section(previous,/<head>[\s\S]*?<\/head>/));
+assert.equal(section(current,/<head>[\s\S]*?<\/head>/).replace(/<link rel="stylesheet"[^>]*>/g,''),section(previous,/<head>[\s\S]*?<\/head>/).replace(/<link rel="stylesheet"[^>]*>/g,''));
 for(const re of [/<header[\s\S]*?<\/header>/,/<footer[\s\S]*?<\/footer>/,/<h1>[\s\S]*?<\/h1>/])assert.equal(section(current,re),section(previous,re));
 for(const id of ['a','b','c','d','e','f'])assert.equal(section(current,new RegExp(`<input id="${id}"[^>]*>`)),section(previous,new RegExp(`<input id="${id}"[^>]*>`)).replace(id==='c'?'min=".01"':'NO_REPLACEMENT',id==='c'?'min="0"':'NO_REPLACEMENT'));
 // Preserve the historical delivery scope without blocking future, unrelated releases.
