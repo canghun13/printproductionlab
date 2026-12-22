@@ -78,7 +78,7 @@
     const actual = realMm / measured;
     const deviation = (measured / expected - 1) * 100;
     const correction = expected / measured * 100;
-    const verdict = Math.abs(deviation) <= 0.5 ? 'within ±0.5%' : 'outside ±0.5%';
+    const verdict = Math.abs(deviation) <= 0.5 + 1e-9 ? 'within ±0.5%' : 'outside ±0.5%';
     result().innerHTML = '<strong>Effective scale 1:' + fmt(actual, 2) + '</strong><p>Expected check length: ' + fmt(expected, 2) + ' mm; measured: ' + fmt(measured, 2) + ' mm; size deviation: ' + (deviation >= 0 ? '+' : '') + fmt(deviation, 2) + '% (' + verdict + '). If the current file and device settings are otherwise unchanged, a correction print factor of ' + fmt(correction, 2) + '% would bring this check dimension back to nominal.</p>';
   };
 

@@ -62,7 +62,7 @@ try{
     if(route.includes('signature-count')){await page.locator('#a').fill('192');await page.locator('#b').fill('16');}
     const calculate=()=>page.locator('.calculator button:not([data-copy]):not([data-reset])').first().click();
     await calculate();await result.locator('[data-copy]').waitFor({state:'visible'});assert.ok(!/NaN|Infinity|undefined/.test(await result.innerText()));
-    if(route.includes('signature-count'))assert.match(await result.locator('strong').innerText(),/^12(?:\.00)?$/);
+    if(route.includes('signature-count'))assert.match(await result.locator('strong').innerText(),/^12 signatures$/);
     await result.locator('[data-copy]').click();await page.getByRole('button',{name:'Copy calculation result'}).filter({hasText:'Copied'}).waitFor();
     const copied=await page.evaluate(()=>navigator.clipboard.readText());assert.ok(copied.includes(await result.locator('strong').innerText()));assert.ok(!/Enter values|Copy result/i.test(copied));
     await page.locator('[data-reset]').click();assert.equal(await result.innerHTML(),initial);assert.equal(await page.locator('[data-copy]').count(),0);

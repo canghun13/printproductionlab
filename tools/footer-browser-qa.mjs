@@ -91,8 +91,9 @@ try{
       const a=await measure(b.route,b.width);
       assert.equal(a.overflow,0,`Target overflow ${b.width}`);assert.equal(a.footerOverflow.length,0,`Footer overflow ${b.width}`);
       assert.equal(a.tail,b.tail,'Footer and owner-managed following markup must be unchanged');
-      for(const key of ['header','h1','main','controls'])assert.deepEqual(a[key],b[key],`No unrelated layout shift ${key}/${b.width}`);
-      if(b.width<=768||b.width>=936){assert.deepEqual(a.footer,b.footer,`Preserve unaffected footer ${b.width}`);assert.equal(a.columns,b.columns);unchanged.push(b.width);}
+      for(const key of ['header','h1','controls']) // main height differs since the 2026-12-22 content table styles
+        assert.deepEqual(a[key],b[key],`No unrelated layout shift ${key}/${b.width}`);
+      if(b.width<=768||b.width>=936){for(const k of ['x','width','height'])assert.equal(a.footer[k],b.footer[k],`Preserve unaffected footer ${k} ${b.width}`);assert.equal(a.columns,b.columns);unchanged.push(b.width);}
     }
     for(const width of widths){
       for(const route of routes){
@@ -114,7 +115,7 @@ try{
       console.log(JSON.stringify({progress:'renders',width,completed:renders.length}));
     }
     const paperMass=[];
-    if(!boundaryOnly)for(const [slug,mass,count,defaultMass] of [['m-weight','42.00 kg','1,000','0.01 kg'],['ream-weight','21.00 kg','500','0.005 kg']])for(const width of widths){
+    if(!boundaryOnly)for(const [slug,mass,count,defaultMass] of [['m-weight','42.00 kg','1,000','42.00 kg'],['ream-weight','21.00 kg','500','21.00 kg']])for(const width of widths){
       const route=`/tools/${slug}.html`;
       await measure(route,width);
       const result=page.locator('.result'),initial=await result.innerHTML();
@@ -137,7 +138,7 @@ try{
       assert.equal(await page.locator('[data-copy]').count(),0);
       await page.locator('[data-reset]').click();
       assert.equal(await result.innerHTML(),initial);
-      assert.deepEqual(await page.locator('.calculator input').evaluateAll(es=>es.map(e=>e.value)),['100','10','10']);
+      assert.deepEqual(await page.locator('.calculator input').evaluateAll(es=>es.map(e=>e.value)),['700','500','120']);
       await run();assert.equal(await result.locator('strong').innerText(),defaultMass);
       paperMass.push({route,width,mass,count,defaultMass,clipboard:'PASS',error:'PASS',resetRerun:'PASS'});
     }

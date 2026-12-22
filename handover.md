@@ -65,7 +65,10 @@ for t in qa navigation-qa encoding-qa content-depth-qa expansion-results-qa veri
   node tools/$t.mjs > /dev/null 2>&1 && echo "PASS $t" || echo "FAIL $t"; done
 ```
 
-- `*-browser-qa.mjs`는 Playwright와 `PPL_QA_MODULES`, `PPL_QA_BROWSER` 환경변수가 필요하다. 2026-12-22에는 실행하지 않고, 대신 실사이트를 브라우저로 직접 확인했다.
+- 브라우저 검사는 설치된 Chrome으로 실행한다. `PPL_QA_MODULES`는 `playwright-core`가 든 node_modules 폴더, `PPL_QA_BROWSER`는 Chrome 경로, `PPL_QA_FONT`는 아무 ttf 파일.
+  - `site-browser-qa.mjs`(신규, 약 1분): 109페이지×6폭 가로넘침·JS 오류 + 공식 계산기 58개 실행. `--verbose`로 실제 결과를 출력해 눈으로도 확인할 것.
+  - `footer-browser-qa.mjs`(약 5분): 66개 도구 전부 계산·복사·Reset·재계산.
+  - `data-merge-browser-qa.mjs`는 Claude 작업 환경에서 폴더 업로드 단계만 시간 초과로 멈춘다(11/24 코드도 동일). 폴더 선택은 별도 Chrome 실행에서, 나머지 단계는 그 단계를 뺀 실행에서 정상 확인.
 - 예전 QA 중 "특정 과거 커밋 이후 다른 파일이 바뀌지 않았다"를 현재 파일로 비교하던 검사는, 이후 어떤 변경도 막기 때문에 과거 배포 커밋끼리 비교하도록 바꾸거나 asset `?v=` 값을 무시하도록 정리했다.
 
 ## 6. 2026-12-22 작업 기록 (Claude 인수 첫날)
@@ -92,13 +95,16 @@ for t in qa navigation-qa encoding-qa content-depth-qa expansion-results-qa veri
 4. sitemap `lastmod` 추가(내용이 바뀐 페이지만 2026-12-22), 본문 표 스타일(모바일 가로 스크롤) 추가, 가이드·레퍼런스 메타 설명과 Article JSON-LD에 description·dateModified 추가.
 5. README 작성, 이 문서 재구성, 옛 기록은 `docs/handover-history.md`로 이동. 홈 카드의 자동 생성 이름(Dpi, Gsm, Bleed Safe Area) 표기 수정.
 
+6. 브라우저 전체 검사 후 추가 수정: Printed Scale Verification이 정확히 -0.5%를 "outside ±0.5%"로 판정하던 부동소수점 오류, Print Job Cost 기본값 0(결과 0.00)과 Book Cover 기본 책등을 페이지 예제 값으로 교체, 옛 기대값을 쓰던 브라우저 검사 3개 갱신.
+
 ## 7. 남은 일 / 다음 작업
 
 - **GSC 확인(가장 먼저)**: 11월 중순 노출 급감(642→4/주) 원인 미확정. Search Console에서 Pages 보고서, 대표 URL 5개 URL 검사, sitemap 재제출. 이번 본문 교체 후 "발견됨–색인 안 됨" 28개가 줄어드는지 2~4주 관찰.
 - 이번에 손대지 않은 bespoke 클러스터(Reprographics, Web Tension, Smart Label, Data Merge, Print & Cut, Imposition, Spine, Runtime)는 반복률이 낮아 유지. 계산 정확성은 기존 QA 통과 상태.
 - 기능 중복 도구(Items per Sheet / N-Up / Imposition, Paper Weight / Ream / M-Weight 등)는 URL 유지하고 서로 연결만 정리함. 합칠 경우 GitHub Pages는 서버 리디렉트가 없어 meta refresh가 필요하므로 GSC 데이터를 본 뒤 결정.
 - CSS 17개 파일 정리(겹쳐 로드되는 hotfix 통합)는 회귀 위험 대비 이득이 작아 보류. 화면 문제가 생기면 그때 범위를 정해 진행.
-- `*-browser-qa.mjs` 실행 환경(Playwright) 미구성.
+- `data-merge-browser-qa.mjs` 폴더 업로드 단계의 시간 초과 원인 미확정(검사 스크립트 쪽 문제, 도구 기능은 정상).
+- 저장소가 공개라 handover·docs·research의 GSC/GA4 수치는 GitHub에서 읽을 수 있다.
 
 ## 8. 결정 사항 (2026-12-22, 관리 주체: Claude)
 
