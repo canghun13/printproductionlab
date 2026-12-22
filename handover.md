@@ -49,7 +49,7 @@ Documentation language: Korean · Site language: English
 - 각 계산기 페이지: 계산 방법, 입력 설명, 검증된 예제, 한계, 관련 링크, Last reviewed 날짜.
 - 페이지 예제의 숫자는 계산기 결과와 반드시 일치해야 한다 → `tools/expansion-results-qa.mjs`에 케이스 추가.
 - 도메인·canonical 호스트는 `printproductionlab.com`, GA4 ID 변경 금지.
-- 홈 하단 디렉터리 배지 5개(KittyLaunch 등)는 소유자 관리 항목이므로 건드리지 않는다.
+- 홈 하단 디렉터리 배지 6개(KittyLaunch 등)는 소유자 관리 항목이므로 건드리지 않는다.
 - 페이지를 늘리기 위한 얇은 페이지는 만들지 않는다. 같은 문장 템플릿을 여러 페이지에 복제하지 않는다(`content-depth-qa.mjs`가 5페이지 이상 반복 문장을 실패 처리).
 - `tools/build-content.mjs`, `rebuild-content.mjs` 등 옛 생성 스크립트는 **실행 금지**. 2026-12-22에 직접 작성한 본문을 템플릿으로 덮어쓴다.
 
@@ -100,11 +100,13 @@ for t in qa navigation-qa encoding-qa content-depth-qa expansion-results-qa veri
 - CSS 17개 파일 정리(겹쳐 로드되는 hotfix 통합)는 회귀 위험 대비 이득이 작아 보류. 화면 문제가 생기면 그때 범위를 정해 진행.
 - `*-browser-qa.mjs` 실행 환경(Playwright) 미구성.
 
-## 8. Codex에 확인할 질문 (미해결)
+## 8. 결정 사항 (2026-12-22, 관리 주체: Claude)
 
-1. 옛 생성 스크립트(`tools/build-content.mjs` 등) 중 아직 써야 하는 것이 있는가? (현재는 실행 금지로 정함)
-2. 의미 없는 기본값(100/10/10)은 의도였는가, 생성기 부산물이었는가? (이미 교체함)
-3. handover/research를 공개 경로에 둔 것이 의도였는가? (이미 비공개로 바꿈)
-4. 주간 리뷰의 판단 점수(예: 94/100)를 매기는 기준표가 있었는가?
-5. "owner badge 불변" 지시의 이유와 범위(배지 추가·삭제도 금지인가?)
-6. AdSense 신청 여부(현재 ads.txt 없음)
+Codex에 되묻지 않는다. 코드와 기록으로 알 수 없는 것은 Claude가 정하고 여기에 남긴다.
+
+1. 옛 생성 스크립트(`build-content.mjs`, `rebuild-content.mjs` 등)는 쓰지 않는다. 일부 QA가 파일을 읽으므로 삭제하지 않고 실행만 금지한다.
+2. 계산기 기본값은 페이지 예제 값과 같게 둔다.
+3. handover, docs, research, QA 스크립트는 사이트에 배포하지 않는다.
+4. 주간 리뷰의 판단 점수(94/100 등)는 기준표가 없으므로 폐기한다. 우선순위는 계산 오류 > 색인·기술 문제 > 노출 있는 페이지 개선 > 신규 페이지 순.
+5. 홈 하단 배지는 등록 사이트의 백링크 조건일 수 있으므로 그대로 둔다.
+6. ads.txt는 AdSense 게시자 ID가 생기면 추가한다. 그 전에는 만들지 않는다.
