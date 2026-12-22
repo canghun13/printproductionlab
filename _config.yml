@@ -3,6 +3,7 @@
 exclude:
   - README.md
   - handover.md
+  - docs
   - research
   - "tools/*.mjs"
   - "tools/*.md"
