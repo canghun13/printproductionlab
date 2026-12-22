@@ -69,7 +69,7 @@ for t in qa navigation-qa encoding-qa content-depth-qa expansion-results-qa veri
 
 - 브라우저 검사는 설치된 Chrome으로 실행한다. `PPL_QA_MODULES`는 `playwright-core`가 든 node_modules 폴더, `PPL_QA_BROWSER`는 Chrome 경로, `PPL_QA_FONT`는 아무 ttf 파일.
   - `site-browser-qa.mjs`(신규, 약 1분): 113페이지×6폭 가로넘침·JS 오류 + 공식 계산기 62개 실행. `--verbose`로 실제 결과를 출력해 눈으로도 확인할 것.
-  - `footer-browser-qa.mjs`(약 5분): 70개 도구 전부 계산·복사·Reset·재계산. 직전 커밋과 레이아웃을 비교하므로 공통 입력칸 모양을 바꿨으면 로컬 커밋 후 실행.
+  - `footer-browser-qa.mjs`(약 5분): 70개 도구 전부 계산·복사·Reset·재계산. 옛 CSS 기준 화면과 1px 이상 차이가 나면 실패.
   - 자동화 크롬은 390px 창에서 폴더 업로드가 멈춘다(빈 페이지에서도 동일). `data-merge-browser-qa.mjs`는 그 단계만 1280px에서 실행한다.
 - 예전 QA 중 "특정 과거 커밋 이후 다른 파일이 바뀌지 않았다"를 현재 파일로 비교하던 검사는, 이후 어떤 변경도 막기 때문에 과거 배포 커밋끼리 비교하도록 바꾸거나 asset `?v=` 값을 무시하도록 정리했다.
 

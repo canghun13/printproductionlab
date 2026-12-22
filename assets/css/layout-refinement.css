@@ -202,6 +202,6 @@ body > .footer + div[style*="min-width:1280px"] img { max-width: 100%; }
 @media(min-width:769px){.calculator .fields:not(:has(small))>label{align-self:end}}
 
 /* 2026-12-22: selects beside inputs share one height; wide charts scroll inside the page on tablets */
-.calculator>.panel.fields :is(input,select){box-sizing:border-box;height:47px}
+@media(min-width:769px){.calculator>.panel.fields :is(input,select){box-sizing:border-box;height:47px}}
 @media(max-width:1100px){.content-section table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}
 @media(min-width:1101px){.content-section table:has(th:nth-child(11)) :is(th,td){padding:8px 4px;font-size:.72rem}}

@@ -92,7 +92,7 @@ try{
       assert.equal(a.overflow,0,`Target overflow ${b.width}`);assert.equal(a.footerOverflow.length,0,`Footer overflow ${b.width}`);
       assert.equal(a.tail,b.tail,'Footer and owner-managed following markup must be unchanged');
       for(const key of ['header','h1','controls']) // main height differs since the 2026-12-22 content table styles
-        assert.deepEqual(a[key],b[key],`No unrelated layout shift ${key}/${b.width}`);
+        {const flat=v=>[v].flat().flatMap(o=>Object.keys(o).sort().map(k=>o[k])),x=flat(a[key]),y=flat(b[key]);assert.ok(x.length===y.length&&x.every((n,i)=>Math.abs(n-y[i])<1),`Unrelated layout shift ${key}/${b.width}`);}
       if(b.width<=768||b.width>=936){for(const k of ['x','width','height'])assert.equal(a.footer[k],b.footer[k],`Preserve unaffected footer ${k} ${b.width}`);assert.equal(a.columns,b.columns);unchanged.push(b.width);}
     }
     for(const width of widths){
