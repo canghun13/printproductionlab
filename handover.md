@@ -90,7 +90,7 @@ for t in qa navigation-qa encoding-qa content-depth-qa expansion-results-qa veri
    - 잘못된 예제 수정: Items per Sheet(30이 아니라 56), Paper Thickness의 압축/비압축 모순.
    - 결과: 반복 문장 30% 초과 페이지 61 → 0. `content-depth-qa.mjs`를 템플릿 제목·단어 수 검사에서 예제·검토일·반복 문장 검사로 교체.
 4. sitemap `lastmod` 추가(내용이 바뀐 페이지만 2026-12-22), 본문 표 스타일(모바일 가로 스크롤) 추가, 가이드·레퍼런스 메타 설명과 Article JSON-LD에 description·dateModified 추가.
-5. README 작성, 이 문서 재구성, 옛 기록은 `docs/handover-history.md`로 이동.
+5. README 작성, 이 문서 재구성, 옛 기록은 `docs/handover-history.md`로 이동. 홈 카드의 자동 생성 이름(Dpi, Gsm, Bleed Safe Area) 표기 수정.
 
 ## 7. 남은 일 / 다음 작업
 
