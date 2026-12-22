@@ -113,7 +113,7 @@ for t in qa navigation-qa encoding-qa content-depth-qa expansion-results-qa veri
 - **재작성**: M-Weight·Ream·Paper Weight(lb 평량·인치 추가), Roll Length(외경·지관·두께로 계산), Coil Binding(코일 규격과 표 제공), Book Weight(판형·표지·부수), Plan Print Scaling(1/4"=1'-0" 형식 입력, 미터·미국 축척 배율표).
 - **보강**: Print Run Time, Booklet Creep, Gripper, Roll Diameter, Remaining Roll, Web Tension Force, 관련 가이드 2개.
 - 경쟁 회피: 큰 일반 계산기 사이트가 이기는 검색어(roll length, unit converter 단독)는 신규로 만들지 않고, 인쇄 업무 조건이 붙은 긴 검색어만 노린다.
-- 공통 CSS: 선택상자와 입력칸 높이 통일, 태블릿에서 넓은 표는 표 안에서 스크롤.
+- 공통 CSS: 선택상자와 입력칸 높이 통일, 태블릿에서 8열 이상 표만 표 안에서 스크롤(작은 표에 적용하면 오른쪽이 빈다).
 
 ## 7. 남은 일 / 다음 작업
 
