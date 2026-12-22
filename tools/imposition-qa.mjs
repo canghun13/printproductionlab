@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import {execFileSync} from 'node:child_process';
 const baseline='658a1574d59558cfb8c642a4db8a09b4a6371351';
-const read=p=>fs.readFileSync(p,'utf8'),old=p=>execFileSync('git',['show',`${baseline}:${p}`],{encoding:'utf8'}),normalize=s=>s.replace(/\r/g,'');
+const read=p=>fs.readFileSync(p,'utf8'),old=p=>execFileSync('git',['show',`${baseline}:${p}`],{encoding:'utf8'}),normalize=s=>s.replace(/\r/g,'').replace(/(layout-refinement\.css|calculators\/calculators\.js|calculators\/expansion\.js|calculators\/postpress\.js)(\?v=[\w-]+)?/g,'$1');
 const context=vm.createContext({});vm.runInContext(read('assets/js/calculators/imposition.js'),context);const {plan,render}=context.PPLImposition;
 const near=(a,b)=>assert.ok(Math.abs(a-b)<=Math.max(1e-9,Math.abs(b)*1e-12),`${a} != ${b}`);
 // Literal counts/areas derived separately by hand, not by the production plan().

@@ -6,7 +6,7 @@ const generator=fs.readFileSync('tools/rebuild-content.mjs','utf8');
 assert.deepEqual([...html.matchAll(/<input id="([a-z])"/g)].map(m=>m[1]),['a','b']);
 assert.ok(!html.includes('Required positive reference'));
 assert.ok(!generator.includes('The required positive reference field is a validation input'));
-assert.ok(html.includes('no reference value or press allowance is required'));
+assert.ok(html.includes('Total creep ≈ (sheets − 1) × sheet caliper'));
 const nodes={a:{value:'64'},b:{value:'.1'},result:{innerHTML:''}};
 const context=vm.createContext({document:{getElementById:id=>nodes[id]||null}});
 vm.runInContext(fs.readFileSync('assets/js/calculators/calculators.js','utf8'),context);

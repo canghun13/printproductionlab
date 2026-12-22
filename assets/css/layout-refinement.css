@@ -188,3 +188,12 @@ body > .footer + div[style*="min-width:1280px"] img { max-width: 100%; }
   .grid:has(> :only-child) > .tool::after { margin-top: auto; padding-top: 14px; }
   .content-grid { margin-block: 36px; }
 }
+
+/* 2026-12-22: data tables inside guide, reference and calculator content */
+.content-section table{width:100%;border-collapse:collapse;margin:14px 0 18px;font-size:.95rem;line-height:1.45}
+.content-section th,.content-section td{border:1px solid #c9cfcf;padding:8px 10px;text-align:left;vertical-align:top}
+.content-section thead th{background:#1f2428;color:#fff;font-weight:600}
+.content-section tbody tr:nth-child(even){background:#f1f3f2}
+.content-section ul,.content-section ol{padding-left:1.3em}
+.content-section li{margin:.35em 0}
+@media(max-width:768px){.content-section table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:.9rem}.content-section th,.content-section td{padding:7px 8px}}
