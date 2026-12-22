@@ -29,7 +29,7 @@ for (const inputs of invalid) {
   assert.ok(!/NaN|Infinity|undefined/.test(output));
 }
 const page = fs.readFileSync('tools/roll-diameter.html', 'utf8');
-for (const text of ['Roll length (m)', 'Total caliper (mm)', 'Core OD (mm)', '136.05 mm', 'Last reviewed: 2026-10-01', 'expansion.js?v=roll-units-20261001']) assert.ok(page.includes(text), text);
+for (const text of ['Roll length (m)', 'Total caliper (mm)', 'Core OD (mm)', '136.05 mm', 'Last reviewed: 2026-10-01', 'expansion.js?v=calc-fix-20261222']) assert.ok(page.includes(text), text);
 assert.deepEqual([...page.matchAll(/<input id="([abc])"/g)].map(m => m[1]), ['a','b','c']);
 // Exercise every other expansion branch against the start-commit script with identical inputs.
 const baseline = process.argv[2] && fs.readFileSync(process.argv[2], 'utf8');

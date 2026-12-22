@@ -31,7 +31,7 @@ for (const [ok, name] of [
   [page.includes('Final interior page count'), 'page-count label'],
   [page.includes('Measured leaf caliper (mm)'), 'caliper label'],
   [page.includes('Binding / production allowance (mm)'), 'allowance label'],
-  [page.includes('calculators.js?v=book-spine-20260828a'), 'calculator cache version'],
+  [page.includes('calculators.js?v=calc-fix-20261222'), 'calculator cache version'],
   [page.includes('href="/tools/book-cover-size-calculator.html"'), 'cover workflow link'],
   [page.includes('href="/reference/paper-caliper.html"'), 'caliper workflow link'],
   [page.includes('href="/guides/book-spine-width.html"'), 'guide workflow link'],

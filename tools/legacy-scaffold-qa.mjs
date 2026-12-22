@@ -6,7 +6,7 @@ const files = readdirSync(tools).filter(file => file.endsWith('.html') && file !
 const failures = [];
 const descriptions = new Map();
 const run2Inputs = {
-  thickness:['a','b'], ream:['a','b','c'], mweight:['a','b','c'], 'sheets-weight':['a','b','c'], nup:['a','b','c'], bleedsize:['a','b'], allowance:['a','b','c'], presssheets:['a','b','c'], signatures:['a','b'], saddle:['a'], bookweight:['a','b','c'], coil:['a','b','c'], pixels:['a','b'], scaling:['a','b'], safearea:['a','b'], rolllength:['a','b','c'], rolldiameter:['a','b','c'], remainingroll:['a','b','c'], bannerarea:['a','b'], rollyield:['a','b'], costpiece:['a','b','c'], spoilage:['a','b'], runtime:['a','b','c'], profit:['a','b']
+  thickness:['a','b'], ream:['a','b','c'], mweight:['a','b','c'], 'sheets-weight':['a','b','c'], nup:['a','b','c','d'], bleedsize:['a','b'], allowance:['a','b','c'], presssheets:['a','b','c'], signatures:['a','b'], saddle:['a'], bookweight:['a','b','c'], coil:['a','b','c'], pixels:['a','b'], scaling:['a','b'], safearea:['a','b','c'], rolllength:['a','b'], rolldiameter:['a','b','c'], remainingroll:['a','b','c'], bannerarea:['a','b'], rollyield:['a','b'], costpiece:['a','b','c','d'], spoilage:['a','b'], runtime:['a','b','c'], profit:['a','b']
 };
 const legacy = [
   'Plan a specific production decision with transparent editable inputs.',
