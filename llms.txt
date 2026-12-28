@@ -49,3 +49,6 @@ Scale, print-time and unit tools:
 - https://printproductionlab.com/tools/wide-format-print-time.html
 - https://printproductionlab.com/tools/page-print-time.html
 - https://printproductionlab.com/tools/web-tension-unit-converter.html
+- https://printproductionlab.com/tools/web-tension-by-material.html
+- https://printproductionlab.com/tools/winder-motor-tension-calculator.html
+- https://printproductionlab.com/tools/label-press-run-time.html

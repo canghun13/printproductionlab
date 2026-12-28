@@ -21,7 +21,7 @@ for (const marker of ['setupCopyResult', 'new MutationObserver(updateCopy)', "!r
   if (!main.includes(marker)) failures.push(`main.js: missing state-management marker ${marker}`);
 }
 
-if (calculators.length !== 70) failures.push(`Expected 70 calculators, found ${calculators.length}`);
+if (calculators.length !== 73) failures.push(`Expected 73 calculators, found ${calculators.length}`);
 if (failures.length) {
   console.error(`COPY RESULT QA FAIL:\n${failures.join('\n')}`);
   process.exit(1);

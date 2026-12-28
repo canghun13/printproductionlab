@@ -85,11 +85,74 @@
       return [`${f(nm * 0.0254 / LBF, 4)} PLI = ${f(nm, 2)} N/m`, `${f(nm / 100, 4)} N/cm · ${f(nm / 1000, 5)} N/mm (kN/m) · ${f(nm / KGF / 100, 5)} kgf/cm · ${f(nm / KGF, 3)} kgf/m. Total across ${f(wMm, 1)} mm (${f(wMm / IN, 3)} in): ${f(total, 2)} N = ${f(total / LBF, 2)} lbf = ${f(total / KGF, 2)} kgf.`];
     }
   };
+  /* Published starting ranges. Films and foil: lbf per inch of width per mil. Paper: lb/3,000 sq ft -> PLI. Board: points -> PLI. */
+  const FILMS = { pet: ['Polyester (PET)', 0.5, 1.5], pp: ['Polypropylene', 0.25, 0.5], pe: ['Polyethylene', 0.1, 0.3], ps: ['Polystyrene', 0.25, 1], vinyl: ['Vinyl', 0.05, 0.2], cello: ['Cellophane', 0.5, 1], nylon: ['Nylon', 0.1, 0.25], foil: ['Aluminium foil', 0.5, 1.5] };
+  const PAPER = [[15, 0.5], [20, 0.75], [30, 1], [40, 1.5], [60, 2], [80, 2.5]], BOARD = [[8, 3], [12, 4], [15, 4.5], [20, 5.5], [25, 6.5], [30, 8]];
+  const between = (table, x, what) => {
+    if (x < table[0][0] - 1e-6 || x > table[table.length - 1][0] + 1e-6) throw Error(`The published table covers ${what}. This value is outside it, so use the material supplier's figure.`);
+    const i = Math.max(1, table.findIndex(r => r[0] >= x - 1e-6)), [x0, y0] = table[i - 1], [x1, y1] = table[i];
+    return y0 + (y1 - y0) * (x - x0) / (x1 - x0);
+  };
+  Object.assign(tools, {
+    materialtension: () => {
+      const mat = pick('mat'), v = need(val('a'), 'Thickness or weight'), u = pick('tu'), wMm = need(val('b'), 'Web width') * { mm: 1, in: IN }[pick('dim')], wIn = wMm / IN;
+      const weight = u === 'gsm' || u === 'lb', out = p => `${f(p, 2)} PLI`;
+      let lo, hi, why;
+      if (mat === 'paper') {
+        if (!weight) throw Error('Paper is looked up by weight. Choose gsm or lb per 3,000 sq ft.');
+        const lb = u === 'lb' ? v : v / (LB / (3000 * FT * FT));
+        lo = hi = between(PAPER, lb, 'paper from 15 to 80 lb per 3,000 sq ft (about 24.4 to 130 gsm)'); why = `Paper at ${f(lb, 1)} lb per 3,000 sq ft (${f(lb * LB / (3000 * FT * FT), 1)} gsm)`;
+      } else {
+        if (weight) throw Error('This material is looked up by thickness. Choose microns, millimetres or mils.');
+        const mil = v * { um: 1 / 25.4, mm: 1000 / 25.4, mil: 1 }[u];
+        if (mat === 'board') { lo = hi = between(BOARD, mil, 'board from 8 to 30 points (about 0.2 to 0.76 mm)'); why = `Paperboard at ${f(mil, 1)} points`; }
+        else { const [name, a, b] = FILMS[mat]; lo = a * mil; hi = b * mil; why = `${name} at ${f(mil, 3)} mil × ${a} to ${b} PLI per mil`; }
+      }
+      const N = p => p * wIn * LBF, span = (a, b, dp) => a === b ? f(a, dp) : `${f(a, dp)} to ${f(b, dp)}`, dp = N(hi) < 20 ? 1 : 0;
+      return [`${span(N(lo), N(hi), dp)} N total`, `${why} = ${lo === hi ? out(lo) : `${f(lo, 2)} to ${f(hi, 2)} PLI`} (${span(lo * LBF / 0.0254, hi * LBF / 0.0254, 0)} N/m). Across ${f(wMm, 1)} mm that is ${span(lo * wIn, hi * wIn, 1)} lbf.${hi > 3 && mat !== 'board' ? ' The top of this range is above 3 PLI, higher than most lines run. Start at the low end.' : ''} This is a starting point for a trial, not a limit.`];
+    },
+    windermotor: () => {
+      const mode = pick('mode'), v = need(val('a'), 'Known value'), D = need(val('b'), 'Roll diameter') * { mm: 0.001, in: 0.0254 }[pick('dim')], G = need(val('c'), 'Gear ratio');
+      const eff = need(val('d'), 'Efficiency') / 100, mpm = need(val('e'), 'Line speed') * { mmin: 1, ftmin: FT }[pick('su')], w = opt(val('f'), 'Web width') * { mm: 0.001, in: 0.0254 }[pick('dim')];
+      if (eff > 1) throw Error('Efficiency cannot be more than 100%.');
+      const r = D / 2, vs = mpm / 60, motorRad = vs / r * G;
+      const kt = mode === 'amp' ? need(val('g'), 'Torque constant') : 0;
+      let F;
+      if (mode === 'nm') F = v * G * eff / r; else if (mode === 'lbft') F = v * LBF * FT * G * eff / r;
+      else if (mode === 'amp') F = v * kt * G * eff / r; else if (mode === 'kw') F = v * 1000 * eff / vs;
+      else if (mode === 'hp') F = v * 745.699872 * eff / vs; else if (mode === 'lbf') F = v * LBF; else F = v;
+      const Tm = F * r / (G * eff), P = Tm * motorRad, rpm = mpm / (Math.PI * D), find = mode === 'n' || mode === 'lbf';
+      const perW = w ? ` Over ${f(w * 1000, 0)} mm of web: ${f(F / w, 1)} N/m = ${f(F / w * 0.0254 / LBF, 2)} PLI.` : '';
+      const speeds = `Roll ${f(rpm, 1)} rpm, motor ${f(rpm * G, 0)} rpm at ${f(mpm, 1)} m/min.`;
+      return find ? [`${f(Tm, 2)} N·m at the motor`, `${f(Tm / (LBF * FT), 2)} lb·ft and ${f(P / 1000, 3)} kW (${f(P / 745.699872, 2)} hp) to hold ${f(F, 1)} N (${f(F / LBF, 1)} lbf). Roll torque ${f(F * r, 2)} N·m.${perW} ${speeds} Steady running only; acceleration is extra.`]
+        : [`${f(F, 1)} N web tension`, `${f(F / LBF, 1)} lbf.${perW} Roll torque ${f(F * r, 2)} N·m, motor torque ${f(Tm, 2)} N·m, motor power ${f(P / 1000, 3)} kW (${f(P / 745.699872, 2)} hp). ${speeds} Steady running only.`];
+    },
+    labelrun: () => {
+      const metric = pick('dim') === 'mm', n = whole(val('a'), 'Labels needed'), across = whole(val('b'), 'Labels across'), L = need(val('c'), 'Label length'), gap = opt(val('d'), 'Gap');
+      const speed = need(val('e'), 'Speed'), su = pick('su'), waste = opt(val('f'), 'Waste') / 100, roll = opt(val('g'), 'Roll length'), change = opt(val('h'), 'Roll change time'), setup = opt(val('i'), 'Setup time');
+      const pitch = (L + gap) * (metric ? 0.001 : 0.0254), rows = Math.ceil(n / across), good = rows * pitch, total = good * (1 + waste);
+      const mpm = { mmin: speed, ftmin: speed * FT, rpm: speed * pitch, lpm: speed / across * pitch }[su], run = total / mpm * 60;
+      const rollM = roll * (metric ? 1 : FT), rolls = rollM ? Math.ceil(total / rollM - 1e-9) : 0, stops = rolls ? (rolls - 1) * change * 60 : 0, all = run + stops + setup * 60;
+      return [clock(all), `Running ${clock(run)}${setup ? ` + ${clock(setup * 60)} setup` : ''}${stops ? ` + ${clock(stops)} for ${rolls - 1} roll ${rolls === 2 ? 'change' : 'changes'}` : ''}. ${f(total, 1)} m (${f(total / FT, 0)} ft) of web including ${f(total - good, 1)} m waste${rolls ? `, ${rolls} ${rolls === 1 ? 'roll' : 'rolls'}` : ''}. Web speed ${f(mpm, 1)} m/min (${f(mpm / FT, 1)} ft/min); ${f(n / (all / 3600), 0)} labels per hour overall.`];
+    },
+    stack: () => {
+      const raw = ['a', 'b', 'c'].map(id => String(el(id).value).trim() === ''), hu = pick('dim'), tu = pick('tu');
+      if (raw.filter(Boolean).length !== 1) throw Error('Fill in two values and leave the one you want to find blank.');
+      const H = { mm: 1, cm: 10, in: IN }[hu], T = { mm: 1, um: 0.001, mil: 0.0254 }[tu];
+      let h = raw[0] ? 0 : need(val('a'), 'Stack height') * H, n = raw[1] ? 0 : whole(val('b'), 'Sheet count'), t = raw[2] ? 0 : need(val('c'), 'Sheet thickness') * T;
+      const each = x => `${f(x, 4)} mm = ${f(x * 1000, 1)} µm = ${f(x / 0.0254, 2)} mil (points)`;
+      if (raw[2]) { t = h / n; return [`${fixed(t, 3)} mm per sheet`, `${each(t)}. Average of ${n.toLocaleString('en-US')} sheets in a ${f(h, 2)} mm stack; that is ${f(IN / t, 0)} sheets per inch.`]; }
+      if (raw[1]) { n = Math.floor(h / t + 1e-9); return [`${n.toLocaleString('en-US')} sheets`, `${f(h, 1)} mm (${f(h / IN, 2)} in) ÷ ${f(t, 4)} mm per sheet, rounded down. That is ${f(n / 500, 2)} reams of 500. A 2% error in thickness changes the count by about ${f(n * 0.02, 0)} sheets.`]; }
+      h = n * t; return [`${f(h, 1)} mm stack`, `${f(h / IN, 2)} in high for ${n.toLocaleString('en-US')} sheets at ${each(t)}. A loose stack stands taller because of trapped air.`];
+    }
+  });
   window.runTool = type => {
     const result = el('result');
     try { const [head, body] = tools[type](); result.innerHTML = `<strong>${head}</strong><p>${body}</p>`; }
     catch (e) { result.innerHTML = `<p class="error">${e.message}</p>`; }
   };
+  /* Paper is looked up by weight, everything else by thickness: switch the unit with the material. */
+  if (el('mat') && el('tu')) el('mat').addEventListener?.('change', () => { const m = pick('mat'), u = el('tu'), byWeight = ['gsm', 'lb'].includes(u.value); if (m === 'paper' && !byWeight) u.value = 'gsm'; else if (m === 'board') u.value = 'mil'; else if (m !== 'paper' && byWeight) u.value = 'um'; });
   /* A changed unit makes the old answer wrong, so clear it. */
   document.querySelectorAll('.calculator select').forEach(s => s.addEventListener('change', () => {
     const result = el('result'); if (result?.querySelector('strong')) result.innerHTML = 'Unit changed. Calculate again.';

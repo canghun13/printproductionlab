@@ -59,6 +59,8 @@
   const decodeSgtin = hex => {
     const normalized = hex.replace(/^0x/i, '').replace(/\s+/g, '').toUpperCase();
     if (!/^[0-9A-F]{24}$/.test(normalized)) throw new Error('Enter exactly 24 hexadecimal characters for a 96-bit EPC.');
+    const names = { '2C': 'GDTI-96 (documents)', '2D': 'GSRN-96 (service relations)', '2F': 'USDoD-96', '31': 'SSCC-96 (logistic units such as pallets)', '32': 'SGLN-96 (locations)', '33': 'GRAI-96 (returnable assets)', '34': 'GIAI-96 (individual assets)', '35': 'GID-96', '36': 'the start of SGTIN-198' }, first = normalized.slice(0, 2);
+    if (first !== '30') throw new Error(names[first] ? `This EPC starts with ${first}, which is ${names[first]}, not SGTIN-96. It does not contain a GTIN in this layout.` : `This value starts with ${first}. SGTIN-96 always starts with 30, so this is another scheme or plain text.`);
     let value = BigInt('0x' + normalized);
     const serial = value & ((1n << 38n) - 1n); value >>= 38n;
     const partition = Number((value >> 44n) & 0x7n);

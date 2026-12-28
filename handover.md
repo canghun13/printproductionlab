@@ -1,6 +1,6 @@
 # Print Production Lab — Handover
 
-Last updated: 2026-12-22 (Claude)
+Last updated: 2026-12-28 (Claude)
 Status: Production live at https://printproductionlab.com
 Documentation language: Korean · Site language: English
 
@@ -16,22 +16,22 @@ Documentation language: Korean · Site language: English
 - GA4: `G-QMCP8M0CW6` — 모든 공개 페이지에 포함.
 - main에 push하면 "pages build and deployment" 워크플로가 1~2분 안에 배포.
 
-## 2. 구성 (2026-12-22 기준, 공개 HTML 113개)
+## 2. 구성 (2026-12-28 기준, 공개 HTML 116개)
 
 | 구분 | 수 | 위치 |
 |---|---|---|
-| 계산 도구 | 70 | `tools/*.html` |
+| 계산 도구 | 73 | `tools/*.html` |
 | 하위 허브 | 6 | Post-Press, Reprographics, Web Tension, Smart Label, Data Merge, Print & Cut (`tools/`) |
 | 가이드 | 20 | `guides/` |
 | 레퍼런스 | 9 | `reference/` |
 | 허브 | 3 | `tools/`, `guides/`, `reference/` 의 `index.html` |
 | 기타 | 5 | home, about, contact, privacy, 404 |
 
-- sitemap.xml: 112 URL(404 제외), 2026-12-22부터 `lastmod` 포함. 모든 페이지 self-canonical, `index,follow`(404만 noindex).
+- sitemap.xml: 115 URL(404 제외), 2026-12-22부터 `lastmod` 포함. 모든 페이지 self-canonical, `index,follow`(404만 noindex).
 - 계산 로직: `assets/js/calculators/`
   - `calculators.js` — `run()` 계열 12개(Imposition·Paper Weight·GSM·Spine·Cover·Creep·Page Order·DPI·Wide·Cost·Items·Yield)
   - `expansion.js` — `run2()` 계열 24개(단일 공식 도구). 2026-12-22 재작성, 도구별 단위·검증 포함.
-  - `workflow-tools.js` — `runTool()` 9개(Paper Weight·Ream·M-Weight·Roll Length·Coil·Book Weight·Wide-Format Print Time·Page Print Time·Web Tension Unit). 미국식 lb 평량·인치 지원. `expansion.js`의 옛 같은 기능과 `run('paper')`은 페이지에서 쓰지 않고 QA용으로만 남아 있음.
+  - `workflow-tools.js` — `runTool()` 13개(Web Tension by Material·Winder Motor·Label Run Time·Paper Thickness/Stack·Paper Weight·Ream·M-Weight·Roll Length·Coil·Book Weight·Wide-Format Print Time·Page Print Time·Web Tension Unit). 미국식 lb 평량·인치 지원. `expansion.js`의 옛 같은 기능과 `run('paper')`은 페이지에서 쓰지 않고 QA용으로만 남아 있음.
   - `imposition.js`, `runtime-rate.js` — 해당 페이지 전용 확장
   - `postpress.js`, `reprographics.js`, `web-handling.js`, `smart-label.js`, `data-merge-*.js`, `print-cut-*.js` — 클러스터 전용
 - 공통 JS `assets/js/main.js`: 모바일 메뉴, Reset 버튼 자동 생성, Copy result.
@@ -47,6 +47,7 @@ Documentation language: Korean · Site language: English
 
 - 저장소와 이 파일이 기준. 작업 시작 시 `git pull`, 끝나면 이 파일 갱신 → commit → push.
 - 정확성: 공식을 공개하고, 단위를 명시하고, 근거 없는 상수(용지 두께·손지율·속도 등)를 만들지 않는다. 기본값은 페이지의 예제와 같게 둔다.
+- 표 제목은 CSS가 대문자로 바꾼다. `µm`는 `MM`으로 보이므로 표 제목에는 `micron`으로 쓴다(`workflow-tools-qa.mjs`가 검사).
 - 각 계산기 페이지: 계산 방법, 입력 설명, 검증된 예제, 한계, 관련 링크, Last reviewed 날짜.
 - 페이지 예제의 숫자는 계산기 결과와 반드시 일치해야 한다 → `tools/expansion-results-qa.mjs`에 케이스 추가.
 - 도메인·canonical 호스트는 `printproductionlab.com`, GA4 ID 변경 금지.
@@ -68,8 +69,8 @@ for t in qa navigation-qa encoding-qa content-depth-qa expansion-results-qa veri
 ```
 
 - 브라우저 검사는 설치된 Chrome으로 실행한다. `PPL_QA_MODULES`는 `playwright-core`가 든 node_modules 폴더, `PPL_QA_BROWSER`는 Chrome 경로, `PPL_QA_FONT`는 아무 ttf 파일.
-  - `site-browser-qa.mjs`(신규, 약 1분): 113페이지×6폭 가로넘침·JS 오류 + 공식 계산기 62개 실행. `--verbose`로 실제 결과를 출력해 눈으로도 확인할 것.
-  - `footer-browser-qa.mjs`(약 5분): 70개 도구 전부 계산·복사·Reset·재계산. 옛 CSS 기준 화면과 1px 이상 차이가 나면 실패.
+  - `site-browser-qa.mjs`(신규, 약 1분): 116페이지×6폭 가로넘침·JS 오류 + 공식 계산기 65개 실행. `--verbose`로 실제 결과를 출력해 눈으로도 확인할 것.
+  - `footer-browser-qa.mjs`(약 5분): 73개 도구 전부 계산·복사·Reset·재계산. 옛 CSS 기준 화면과 1px 이상 차이가 나면 실패.
   - 자동화 크롬은 390px 창에서 폴더 업로드가 멈춘다(빈 페이지에서도 동일). `data-merge-browser-qa.mjs`는 그 단계만 1280px에서 실행한다.
 - 예전 QA 중 "특정 과거 커밋 이후 다른 파일이 바뀌지 않았다"를 현재 파일로 비교하던 검사는, 이후 어떤 변경도 막기 때문에 과거 배포 커밋끼리 비교하도록 바꾸거나 asset `?v=` 값을 무시하도록 정리했다.
 
@@ -115,12 +116,25 @@ for t in qa navigation-qa encoding-qa content-depth-qa expansion-results-qa veri
 - 경쟁 회피: 큰 일반 계산기 사이트가 이기는 검색어(roll length, unit converter 단독)는 신규로 만들지 않고, 인쇄 업무 조건이 붙은 긴 검색어만 노린다.
 - 공통 CSS: 선택상자와 입력칸 높이 통일, 태블릿에서 8열 이상 표만 표 안에서 스크롤(작은 표에 적용하면 오른쪽이 빈다).
 
+## 6-2. 2026-12-28 주간 작업
+
+**판단**: Google 제외 페이지는 이번에도 전부 12/22 이전 크롤링이라 본문을 더 고치지 않았다. "발견됨 – 미색인" 페이지는 한 번도 크롤링되지 않았고 **모두 홈에서 링크되지 않은 상태**였다 → 홈에 Drawings, Web Tension, Post-Press 카드와 가이드 링크를 추가해 전부 홈에서 바로 연결.
+
+- **신규 3개**
+  - `web-tension-by-material` — 재질·두께·폭으로 시작 장력. 기존 Web Tension Force는 이미 아는 단위 장력을 총장력으로 바꾸는 도구. 수치 출처: TAPPI 2010 발표자료(필름·호일·종이), Dover Flexo 제품 안내서(판지). 출처에 없는 재질·범위는 계산하지 않고 오류로 안내한다.
+  - `winder-motor-tension-calculator` — 모터 전류·토크·kW ↔ 장력(기어비·효율·속도). 기존 Winding Torque는 장력×반지름만.
+  - `label-press-run-time` — 라벨 수량·폭 방향 개수·롤 교체 포함 시간. 기존 Wide-Format Print Time은 면적/길이 기준.
+- **재작성**: Paper Thickness → 두께·매수·더미 높이 중 하나를 비우면 계산(별도 "매수 계산" 페이지는 만들지 않음).
+- **보강**: Plan Print Scaling(드문 축척 22쌍, 모형 축척), Spoilage(수량별 표, 공정별 역산, 제목), SGTIN-96(체크디지트, 헤더 표, 31 등 다른 헤더 오류 안내), Coil(코일별 매수 표), Image Scaling, Cutting Lift.
+- 수정: Roll Length 표 제목의 µm이 MM으로 보이던 오류.
+
 ## 7. 남은 일 / 다음 작업
 
-- 다음 주간: "크롤링됨 – 현재 색인이 생성되지 않음" 목록에서 **마지막 크롤링이 2026-12-22 이후인 페이지**가 있는지 먼저 본다. 새 본문을 보고도 제외된 페이지만 추가 보강 대상.
-- 신규 4개와 재작성 7개의 Bing 검색어 변화 확인. `print run time` 검색어가 `page-print-time`으로 옮겨가는지 확인(둘이 같은 검색어로 경쟁하면 Print Run Time에서 문서 출력 예제를 뺀다).
-- 다음 후보: 불량률·여유분(spoilage) 표, SGTIN 인코딩 예제. 데이터가 계속 나오면 기존 페이지 보강으로 처리.
+- 미색인 목록에서 **마지막 크롤링이 2026-12-22 이후인 페이지**를 먼저 본다. 새 본문을 보고도 제외된 페이지만 추가 보강. "발견됨" 페이지가 홈 링크 추가 후 크롤링되는지 확인.
+- 신규 페이지(12/22 4개, 12/28 3개)의 Bing 검색어 확인. `page-print-time`은 노출이 시작됐고 Print Run Time과 나뉘는 중이므로 그대로 둔다.
+- 다음 후보: 장력 묶음 확장(브레이크/클러치 토크, 로드셀 용량), 노출은 있으나 클릭이 없는 Paper Weight의 제목. 데이터가 계속 나올 때만 진행.
 - 기능이 비슷한 도구(Items per Sheet / N-Up / Imposition)는 URL을 유지한다. 합치려면 meta refresh가 필요하므로 Google 데이터가 쌓인 뒤 결정.
+- GA4의 직접 유입 증가는 봇으로 보이는 지역에 몰려 있다. 성과 판단은 검색 유입으로만 한다.
 
 ## 8. 결정 사항 (2026-12-22, 관리 주체: Claude)
 

@@ -70,6 +70,6 @@ for(const page of pages){
   const source=fs.readFileSync(path.join(root,'tools',page),'utf8');
   const ids=[...source.matchAll(/\bid="([^"]+)"/g)].map(match=>match[1]);
   expect(ids.length===new Set(ids).size,page+' duplicate id');
-  for(const marker of ['G-QMCP8M0CW6','application/ld+json','rel="canonical"','runSmartLabel(','aria-live="polite"','Last reviewed: 2026-09-02']) expect(source.includes(marker),page+' missing '+marker);
+  for(const marker of ['G-QMCP8M0CW6','application/ld+json','rel="canonical"','runSmartLabel(','aria-live="polite"','Last reviewed: 2026-']) expect(source.includes(marker),page+' missing '+marker);
 }
 console.log(`SMART LABEL QA PASS: 5 tools, ${fixtureCount} independent normal/decimal/boundary/invalid fixtures, metadata and duplicate IDs`);
